@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorriso Fácil | Agendamento Odontológico</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">✦ Sorriso Fácil <small>Agendamento odontológico</small></a>
+    <nav>
+      <a href="#agendar">Agendar</a>
+      <a href="#minhas">Minhas consultas</a>
+      <a href="#perfil" id="navPerfil" class="hidden">Meu perfil</a>
+      <a href="#gestao" id="navGestao" class="hidden">Gestão</a>
+    </nav>
+    <div id="sessionBar">
+      <button class="secondary" id="openLogin">Entrar / Cadastrar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="inicio">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">MVP ACADÊMICO • DADOS FICTÍCIOS</span>
+      <h1>Agende sua consulta odontológica com facilidade.</h1>
+      <p>Consulte especialidades, escolha um dentista e encontre um horário disponível.</p>
+      <a class="btn" href="#agendar">Escolher horário</a>
+    </div>
+    <div class="hero-art">
+      <div class="tooth">✦</div>
+      <strong>Seu sorriso merece cuidado</strong>
+      <span>Escolha seu horário em poucos passos</span>
+    </div>
+  </section>
+
+  <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+
+  <section id="agendar" class="panel">
+    <div class="section-title">
+      <div>
+        <span class="eyebrow">AGENDAMENTO</span>
+        <h2>Encontre um horário</h2>
+      </div>
+      <p>Visualize os horários disponíveis sem precisar entrar.</p>
+    </div>
+    <div class="fields">
+      <label>Especialidade
+        <select id="specialty"><option value="">Selecione</option></select>
+      </label>
+      <label>Dentista
+        <select id="dentist"><option value="">Selecione a especialidade</option></select>
+      </label>
+      <label>Data
+        <input type="date" id="date">
+      </label>
+    </div>
+    <h3>Horários disponíveis</h3>
+    <p class="muted" id="slotHelp">Escolha uma especialidade, um dentista e uma data.</p>
+    <div id="slots" class="slots"></div>
+    <p class="footnote">A confirmação exige cadastro ou login (reserva temporária de 5 minutos durante o acesso). As vagas são apenas desta demonstração, neste navegador.</p>
+  </section>
+
+  <section id="minhas" class="panel">
+    <div class="section-title">
+      <div>
+        <span class="eyebrow">PACIENTE</span>
+        <h2>Minhas consultas</h2>
+      </div>
+    </div>
+    <div id="appointments" class="empty">Entre como paciente para visualizar suas consultas.</div>
+  </section>
+
+  <section id="perfil" class="panel hidden">
+    <div class="section-title">
+      <div>
+        <span class="eyebrow">CONTA E PRIVACIDADE (LGPD)</span>
+        <h2>Meu perfil</h2>
+      </div>
+      <p>Gerencie seus dados cadastrais ou solicite a exclusão definitiva.</p>
+    </div>
+    <form id="profileForm" class="profile-form">
+      <div class="fields">
+        <label>Nome completo
+          <input id="profileName" required autocomplete="name">
+        </label>
+        <label>E-mail cadastrado
+          <input id="profileEmail" type="email" disabled>
+        </label>
+        <label>Nova senha (opcional, mín. 6 caracteres)
+          <input id="profilePassword" type="password" minlength="6" placeholder="Deixe em branco para manter">
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit">Salvar alterações</button>
+        <button type="button" id="deleteAccountBtn" class="danger">Excluir minha conta e dados (LGPD)</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="gestao" class="panel hidden">
+    <div class="section-title">
+      <div>
+        <span class="eyebrow">ACESSO INTERNO • SESSÃO EXPIRA EM 30 MIN</span>
+        <h2>Painel da recepção</h2>
+      </div>
+      <p>Visualize a agenda diária ou semanal e gerencie bloqueios de grade.</p>
+    </div>
+    <div class="fields fields-admin">
+      <label>Visualização
+        <select id="adminView">
+          <option value="day">Agenda diária</option>
+          <option value="week">Agenda semanal (7 dias)</option>
+        </select>
+      </label>
+      <label>Data inicial
+        <input type="date" id="adminDate">
+      </label>
+      <label>Dentista
+        <select id="adminDentist"></select>
+      </label>
+    </div>
+    <div class="fields fields-block">
+      <label>Horário para bloquear (na data inicial)
+        <select id="adminTime"></select>
+      </label>
+      <label>Motivo do bloqueio
+        <input id="blockReason" type="text" maxlength="60" placeholder="Ex.: Almoço, Reunião, Intervalo">
+      </label>
+      <div class="block-action">
+        <button type="button" id="blockBtn">Bloquear horário</button>
+      </div>
+    </div>
+    <h3 id="adminListTitle">Agenda do dia</h3>
+    <div id="adminList"></div>
+  </section>
+</main>
+
+<dialog id="authDialog">
+  <form method="dialog" class="dialog-header">
+    <h2>Acessar o sistema</h2>
+    <button aria-label="Fechar" class="icon-button">✕</button>
+  </form>
+  <div class="tabs">
+    <button id="tabLogin" class="selected" type="button">Entrar</button>
+    <button id="tabRegister" type="button">Criar conta</button>
+  </div>
+  <form id="authForm" class="auth-form">
+    <div id="registerFields" class="hidden">
+      <label>Nome completo<input id="fullName" autocomplete="name"></label>
+      <label>CPF fictício para validação<input id="cpf" inputmode="numeric" maxlength="14" placeholder="Somente para simulação"></label>
+    </div>
+    <label>E-mail<input type="email" id="email" required autocomplete="email"></label>
+    <label>Senha<input type="password" id="password" required minlength="6" autocomplete="current-password"></label>
+    <label id="consentWrap" class="check hidden">
+      <input id="consent" type="checkbox"> Li e concordo com o uso de dados exclusivamente nesta demonstração local (LGPD).
+    </label>
+    <p id="authError" class="error hidden" role="alert"></p>
+    <button type="submit" id="authSubmit">Entrar</button>
+    <p class="muted small">Recepção de demonstração: <code>recepcao@demo.local</code> / <code>Demo123!</code></p>
+  </form>
+</dialog>
+
+<dialog id="rescheduleDialog">
+  <form method="dialog" class="dialog-header">
+    <h2>Remarcar consulta</h2>
+    <button aria-label="Fechar" class="icon-button">✕</button>
+  </form>
+  <form id="rescheduleForm" class="auth-form">
+    <p id="rescheduleInfo" class="muted small"></p>
+    <label>Nova data
+      <input type="date" id="rescheduleDate" required>
+    </label>
+    <label>Novo horário disponível
+      <select id="rescheduleTime" required></select>
+    </label>
+    <p id="rescheduleError" class="error hidden" role="alert"></p>
+    <button type="submit">Confirmar remarcação</button>
+  </form>
+</dialog>
+
+<footer>Projeto acadêmico • Sorriso Fácil • Sem backend ou armazenamento centralizado</footer>
+</body>
+</html>

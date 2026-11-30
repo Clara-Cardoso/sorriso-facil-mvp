@@ -46,3 +46,5 @@ HTML5, CSS3 e JavaScript puro (ES6+), utilizando **Web Crypto API (PBKDF2)** e `
 
 ## Limitações da prova de conceito
 Este MVP utiliza armazenamento local (`localStorage`) apenas no navegador em execução, não possuindo sincronização multiusuário em servidor remoto, banco de dados relacional centralizado ou SLA de disponibilidade (`RNF07`). Utilize apenas dados fictícios nos testes.
+
+**Aplicação Online (GitHub Pages):** https://clara-cardoso.github.io/sorriso-facil-mvp/

@@ -1,7 +1,11 @@
 # Sorriso Fácil — MVP de Agendamento Odontológico
 
 Projeto acadêmico de **ECOT11A — Laboratório de Engenharia de Software I (UNIFEI)**.  
-**Autora:** Clara Cardoso Borém Guimarães (Matrícula: 2022000350)
+**Autora:** Clara Cardoso Borém Guimarães (Matrícula: 2022000350)  
+**Professor:** Edvard Martins de Oliveira  
+
+- **Aplicação Online (GitHub Pages):** https://clara-cardoso.github.io/sorriso-facil-mvp/
+- **Repositório Oficial (GitHub):** https://github.com/Clara-Cardoso/sorriso-facil-mvp
 
 ## Objetivo
 Permitir a visualização pública de especialidades, dentistas e horários; cadastro e login de pacientes com reserva temporária de horário; agendamento, remarcação, cancelamento e gerenciamento de perfil (incluindo exclusão LGPD); e painel administrativo da recepção com visão diária/semanal e bloqueio de horários.
